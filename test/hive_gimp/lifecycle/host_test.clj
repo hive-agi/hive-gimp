@@ -46,6 +46,10 @@
                  ["drops-the-batch" (fn [g _] (argv* g ""))]
                  ["script-fu" (fn [g s] (mapv #(if (= "python-fu-eval" %) "plug-in-script-fu-eval" %) (argv* g s)))]]})
 
+(deftest headless-gimp-loads-fonts
+  (is (not (some #{"-f"} (host/launch-argv host/default-gimp-argv "x = 1")))
+      "-f loads no fonts, so every Gimp.Font.get_by_name is None and a text layer fails"))
+
 (deftrifecta bus-answer-true? hive-gimp.lifecycle.host/bus-answer-true?
   {:golden-path "test/golden/hive_gimp/lifecycle/bus_answer.edn"
    :cases       {:true      "(true,)\n"
