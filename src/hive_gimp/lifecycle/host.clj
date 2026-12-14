@@ -65,11 +65,13 @@
 
 (defn launch-argv
   "The full argv of a headless GIMP that runs `source` as its batch: no
-   interface (-i), no data (-d), no fonts (-f), a new instance (-n) so it never
-   hands the batch to a GUI GIMP that happens to be open."
+   interface (-i), no data (-d), a new instance (-n) so it never hands the
+   batch to a GUI GIMP that happens to be open. Fonts are loaded: with -f
+   `Gimp.Font.get_by_name` answers None for every name and every text layer
+   fails."
   [gimp-argv source]
   (into (vec gimp-argv)
-        ["-n" "-i" "-d" "-f" "--batch-interpreter" "python-fu-eval" "-b" source]))
+        ["-n" "-i" "-d" "--batch-interpreter" "python-fu-eval" "-b" source]))
 
 (defn listener-pids
   "PIDs `ss -ltnpH` reports as holding a listening socket, distinct, in order."
