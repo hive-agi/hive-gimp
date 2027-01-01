@@ -1,5 +1,14 @@
 # hive-gimp
 
+<!-- hive-badges -->
+
+[![Clojars Project](https://img.shields.io/clojars/v/io.github.hive-agi/hive-gimp.svg)](https://clojars.org/io.github.hive-agi/hive-gimp)
+[![cljdoc](https://cljdoc.org/badge/io.github.hive-agi/hive-gimp)](https://cljdoc.org/d/io.github.hive-agi/hive-gimp/CURRENT)
+[![release](https://github.com/hive-agi/hive-gimp/actions/workflows/release.yml/badge.svg)](https://github.com/hive-agi/hive-gimp/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+
+<!-- /hive-badges -->
+
 An `IAddon` exposing **GIMP 3.x** as MCP tools, plus an optional host-side Python
 port through libpython-clj.
 
